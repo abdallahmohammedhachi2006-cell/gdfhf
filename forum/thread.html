@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thread - Looksmax.org</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="inject-header"></div>
+<div class="page-wrap full-width" style="max-width:960px">
+<main style="grid-column:1">
+
+  <div class="breadcrumb" id="breadcrumb">
+    <a href="index.html">Home</a><span class="sep">›</span>
+    <a href="#" id="bc-forum">Forum</a><span class="sep">›</span>
+    <span class="current" id="bc-thread">Thread</span>
+  </div>
+
+  <div class="thread-meta-bar">
+    <div class="thread-meta-left">
+      <span id="thread-title-display" style="font-size:16px;font-weight:700;color:var(--text-primary)">Loading...</span>
+    </div>
+    <div class="thread-meta-right">
+      <button class="btn btn-ghost btn-sm" onclick="window.scrollTo(0,document.body.scrollHeight)">↓ Jump to Reply</button>
+    </div>
+  </div>
+
+  <div id="notice-area"></div>
+
+  <!-- TOP PAGINATION -->
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+    <div class="pagination" id="top-pages"></div>
+    <a href="#reply-section" class="btn btn-primary btn-sm">+ Reply</a>
+  </div>
+
+  <!-- POSTS -->
+  <div class="post-container" id="posts-container"></div>
+
+  <!-- BOTTOM PAGINATION -->
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:8px">
+    <div class="pagination" id="bottom-pages"></div>
+    <a href="#reply-section" class="btn btn-primary btn-sm">+ Reply</a>
+  </div>
+
+  <!-- REPLY BOX -->
+  <div class="reply-box mt-2" id="reply-section">
+    <div class="reply-header">
+      <span>Write Reply</span>
+      <span style="font-size:12px;color:var(--text-muted)">Markdown supported</span>
+    </div>
+    <div class="editor-toolbar">
+      <button class="editor-btn" title="Bold" onclick="wrapText('**','**')"><b>B</b></button>
+      <button class="editor-btn" title="Italic" onclick="wrapText('_','_')"><i>I</i></button>
+      <button class="editor-btn" title="Underline" onclick="wrapText('[u]','[/u]')"><u>U</u></button>
+      <div class="editor-sep"></div>
+      <button class="editor-btn" title="Quote" onclick="wrapText('[quote]','[/quote]')">"</button>
+      <button class="editor-btn" title="Link" onclick="wrapText('[url=]','[/url]')">🔗</button>
+      <button class="editor-btn" title="Image" onclick="wrapText('[img]','[/img]')">🖼</button>
+      <div class="editor-sep"></div>
+      <button class="editor-btn" title="Spoiler" onclick="wrapText('[spoiler]','[/spoiler]')">👁</button>
+      <button class="editor-btn" title="Code" onclick="wrapText('`','`')">{ }</button>
+    </div>
+    <textarea id="reply-textarea" class="reply-area" placeholder="Write your reply here... Be respectful and follow the rules."></textarea>
+    <div class="reply-footer">
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('reply-textarea').value=''">Clear</button>
+      <button class="btn btn-primary" id="post-reply-btn">Post Reply</button>
+    </div>
+  </div>
+
+</main>
+</div>
+<div id="inject-footer"></div>
+<script src="js/app.js"></script>
+<script>
+// STATIC THREAD DATA
+const STATIC_THREADS = {
+  static_mewing: {
+    title: 'The definitive mewing guide 2024 - everything you need to know',
+    forum: 'looksmaxing', forumLabel: 'Looksmaxing', forumUrl: 'forum-looksmaxing.html',
+    posts: [
+      { id: 1001, author: 'mewingmaster', role: 'role-veteran', roleLabel: 'Veteran', postCount: 4821, joinedLabel: '2019',
+        date: '2024-01-15T10:00:00Z', reactions: { JFL: 12, Based: 287, Cope: 3, Dead: 7 },
+        content: `<p>After years of practice and research, I've compiled the ultimate mewing guide. This covers everything from basic tongue posture to advanced techniques.</p>
+        <p><strong>What is mewing?</strong><br>Mewing is the practice of proper tongue posture, developed by Dr. John Mew and his son Dr. Mike Mew. The basic idea is to rest your entire tongue on the roof of your mouth, which over time can change your facial structure.</p>
+        <p><strong>Basic technique:</strong></p>
+        <p>1. Close your mouth and relax your jaw<br>2. Press your entire tongue flat against the roof of your mouth<br>3. Make sure the back third of the tongue is pressing hard<br>4. Breathe through your nose<br>5. Keep your teeth lightly touching or slightly apart</p>
+        <p><strong>Timeline expectations:</strong><br>Teens: Faster results due to bone plasticity<br>20s: Moderate results, still good potential<br>30s+: Slower but still possible, focus on soft tissue changes</p>
+        <p>The most important thing people get wrong is forgetting the BACK of the tongue. You need full tongue-to-palate contact.</p>` },
+      { id: 1002, author: 'jawline_god', role: 'role-veteran', roleLabel: 'Veteran', postCount: 9201, joinedLabel: '2018',
+        date: '2024-01-15T11:30:00Z', reactions: { JFL: 2, Based: 145, Cope: 8, Dead: 1 },
+        content: `<p>Solid guide bro. I've been mewing for 3 years now and the changes are real. My maxilla definitely moved forward, my cheekbones are more prominent.</p>
+        <div class="quote-block"><div class="quote-author">mewingmaster said:</div>The most important thing people get wrong is forgetting the BACK of the tongue.</div>
+        <p>THIS. So many people mew incorrectly and wonder why they see no results. The posterior third of the tongue is what really matters for palate expansion.</p>
+        <p>I'd also add - chewing hard foods like mastic gum can complement mewing for jaw development. I've been doing both and the combo is brutal for results.</p>` },
+      { id: 1003, author: 'skepticcel', role: 'role-member', roleLabel: 'Member', postCount: 234, joinedLabel: '2023',
+        date: '2024-01-15T13:00:00Z', reactions: { JFL: 45, Based: 12, Cope: 89, Dead: 23 },
+        content: `<p>Cope. You're never going to change your bone structure by pushing your tongue up. The jaw is one of the hardest bones in the body. This is all placebo and wishful thinking.</p>
+        <p>If you actually want results, just get orthognathic surgery and stop coping with pseudoscience.</p>` },
+      { id: 1004, author: 'mewingmaster', role: 'role-veteran', roleLabel: 'Veteran', postCount: 4821, joinedLabel: '2019',
+        date: '2024-01-15T13:45:00Z', reactions: { JFL: 3, Based: 98, Cope: 2, Dead: 0 },
+        content: `<div class="quote-block"><div class="quote-author">skepticcel said:</div>You're never going to change your bone structure by pushing your tongue up.</div>
+        <p>The research disagrees. Orthodontic science has known for decades that sustained pressure changes bone remodeling. Braces work on this exact principle. The tongue exerts significant pressure - roughly 500g of force over hours per day.</p>
+        <p>Dr. Mew's methods were controversial but the fundamental orthotropics science is sound. Even traditional orthodontists now acknowledge that tongue posture affects craniofacial development.</p>
+        <p>Not saying it's magic - it requires consistency over years. But dismissing it entirely is the real cope.</p>` },
+    ]
+  },
+  static_sclera: {
+    title: 'Sclera-Maxxing: The Complete Evidence-Based Guide to Whitening Your Eyes',
+    forum: 'bestof', forumLabel: 'Best of the Best', forumUrl: 'forum-bestof.html',
+    posts: [
+      { id: 2001, author: 'looksiseverything', role: 'role-veteran', roleLabel: 'Veteran', postCount: 41809, joinedLabel: '2018',
+        date: '2024-03-10T08:00:00Z', reactions: { JFL: 5, Based: 412, Cope: 2, Dead: 8 },
+        content: `<p>Having bright white, clear sclera (the whites of your eyes) is one of the most underrated aspects of facial attractiveness. Studies show that whiter sclera signals youth, health, and vitality.</p>
+        <p><strong>Why it matters:</strong> When people look at faces, eyes are the first thing they focus on. Yellowed, bloodshot, or dull eyes instantly make you look older and less healthy.</p>
+        <p><strong>Evidence-based methods:</strong></p>
+        <p><strong>1. Sleep (most important)</strong><br>8+ hours. Every hour of sleep debt shows in your eyes. This alone will transform your eye whites more than anything else.</p>
+        <p><strong>2. Hydration</strong><br>Drink 3L+ of water daily. Dehydration causes eyes to look dull and slightly yellow.</p>
+        <p><strong>3. Reduce screen time / blue light</strong><br>Use f.lux or blue light glasses. Excessive screen time causes chronic redness.</p>
+        <p><strong>4. Eye drops</strong><br>Preservative-free artificial tears (not the redness-reducing ones with vasoconstrictors - those rebound). Refresh Optive or similar.</p>
+        <p><strong>5. Diet</strong><br>Eliminate alcohol, reduce processed foods. Liver health directly affects sclera color. Turmeric supplementation may help.</p>
+        <p><strong>6. Omega-3s</strong><br>Fish oil (2-4g EPA/DHA daily) reduces eye inflammation significantly.</p>` }
+    ]
+  },
+  static_r1: {
+    title: 'Rate me + tips (20 M 6\'2")',
+    forum: 'ratings', forumLabel: 'Ratings', forumUrl: 'forum-ratings.html',
+    posts: [
+      { id: 3001, author: 'BeatleJuiceFanBoy10', role: 'role-member', roleLabel: 'Member', postCount: 89, joinedLabel: '2023',
+        date: '2024-04-23T09:00:00Z', reactions: { JFL: 3, Based: 12, Cope: 1, Dead: 2 },
+        content: `<p>20 years old, 6'2", been gymmaxxing for 1 year. Down 30lbs from my highest weight. Looking for an honest rating and tips on what to improve next.</p>
+        <p>I know I still have a lot to work on, especially jawline and skin. Been mewing for 6 months.</p>
+        <p>[Imagine photo uploaded here]</p>
+        <p>Be brutal, I can handle it. Looking for actionable advice, not just a number.</p>` },
+      { id: 3002, author: 'ZyzzReincarnate', role: 'role-veteran', roleLabel: 'Veteran', postCount: 48321, joinedLabel: '2018',
+        date: '2024-04-23T09:30:00Z', reactions: { JFL: 1, Based: 34, Cope: 0, Dead: 0 },
+        content: `<p>Based on your description (can't see photos in this demo):</p>
+        <p><strong>Height:</strong> 6'2" is very good, top 5% in most countries. This alone puts you ahead of most men.</p>
+        <p><strong>Weight loss:</strong> 30lbs down is solid progress. Keep going if you have more to lose. Facial fat is the last to go for most people.</p>
+        <p><strong>Actionable advice:</strong><br>
+        1. Get bodyfat to 12-15% - facial definition will improve dramatically<br>
+        2. Start a proper skincare routine if you haven't<br>
+        3. Get a better haircut suited to your face shape<br>
+        4. Keep mewing - 6 months is early, give it 2+ years<br>
+        5. Consider orthodontic consultation if teeth/bite are off</p>
+        <p>Probably a 5-6/10 right now with potential for 7+ with continued effort. Height is your biggest asset, use it.</p>` }
+    ]
+  },
+  static_ot1: {
+    title: 'Rate my jawline after mewing 3 years',
+    forum: 'offtopic', forumLabel: 'Offtopic', forumUrl: 'forum-offtopic.html',
+    posts: [
+      { id: 4001, author: 'tgun564636', role: 'role-member', roleLabel: 'Member', postCount: 1203, joinedLabel: '2021',
+        date: '2024-04-23T10:00:00Z', reactions: { JFL: 8, Based: 67, Cope: 4, Dead: 12 },
+        content: `<p>Been mewing for 3 years consistently. Started at 17, now 20. Wanted to share my progress and get honest feedback.</p>
+        <p>Before: Recessed chin, no jawline definition, mouth breather<br>After: Noticeable forward growth, better chin projection, fully nose breathing now</p>
+        <p>The changes aren't dramatic but they're real. Most people I know IRL have noticed something changed about my face but can't pinpoint what.</p>
+        <p>What do you guys think? Worth it?</p>` },
+      { id: 4002, author: 'jawline_god', role: 'role-veteran', roleLabel: 'Veteran', postCount: 9201, joinedLabel: '2018',
+        date: '2024-04-23T10:20:00Z', reactions: { JFL: 2, Based: 45, Cope: 1, Dead: 3 },
+        content: `<p>3 years of consistency at 17-20 is when you'd see the most results. The bone is still very plastic at that age.</p>
+        <p>The fact that people IRL noticed something changed is the real validation - most people who claim mewing works are just posting slightly different lighting photos. Real world comments are hard to fake.</p>
+        <p>Keep going. The changes compound over time.</p>` }
+    ]
+  },
+  static_lm1: {
+    title: 'Results of steroids at 17',
+    forum: 'looksmaxing', forumLabel: 'Looksmaxing', forumUrl: 'forum-looksmaxing.html',
+    posts: [
+      { id: 5001, author: 'meatd', role: 'role-member', roleLabel: 'Member', postCount: 45, joinedLabel: '2024',
+        date: '2024-04-23T11:00:00Z', reactions: { JFL: 89, Based: 12, Cope: 34, Dead: 67 },
+        content: `<p>I know this is controversial but I want to talk about this openly. I'm 17 and have been considering gear for about 6 months.</p>
+        <p>Before anyone says "you're too young" - I know the risks. My natural test is probably already declining and I want to maximize my prime years.</p>
+        <p>Serious responses only please.</p>` },
+      { id: 5002, author: 'ZyzzReincarnate', role: 'role-veteran', roleLabel: 'Veteran', postCount: 48321, joinedLabel: '2018',
+        date: '2024-04-23T11:15:00Z', reactions: { JFL: 12, Based: 234, Cope: 3, Dead: 8 },
+        content: `<p>Hard no. This is one of the few things I'll give unambiguous advice on.</p>
+        <p>At 17 your HPTA (hypothalamic-pituitary-testicular axis) is still developing. Introducing exogenous androgens at this stage can permanently shut down your natural production. Guys who do this often end up on TRT for life in their 20s because their bodies forgot how to produce testosterone naturally.</p>
+        <p>Your natural test at 17 is literally at its lifetime peak. You're not declining - you're at the top. The best thing you can do right now is:</p>
+        <p>1. Eat in a slight surplus with high protein<br>2. Sleep 9 hours<br>3. Lift heavy compound movements<br>4. Keep cortisol low (manage stress)</p>
+        <p>Give this 3-4 years of natural training first. You'll be shocked how far you can get.</p>` }
+    ]
+  },
+  static_ann1: {
+    title: 'Verified Creator Program - Revamp & Coordinator Role Open',
+    forum: 'announcements', forumLabel: 'News & Announcements', forumUrl: 'forum-announcements.html',
+    posts: [
+      { id: 6001, author: 'ZyzzReincarnate', role: 'role-admin', roleLabel: 'Admin', postCount: 48321, joinedLabel: '2018',
+        date: '2024-04-22T22:28:00Z', reactions: { JFL: 0, Based: 89, Cope: 2, Dead: 1 },
+        content: `<p>Hey everyone,</p>
+        <p>We're revamping the Verified Creator Program and are looking for a Community Coordinator to help manage it.</p>
+        <p><strong>What is the Verified Creator Program?</strong><br>It recognizes high-quality content creators on our forum who consistently produce valuable looksmaxing guides, research threads, and educational content.</p>
+        <p><strong>Coordinator responsibilities:</strong><br>- Review creator applications<br>- Coordinate with staff on new creator features<br>- Help curate the Best of the Best section<br>- Engage with verified creators</p>
+        <p><strong>Requirements:</strong><br>- 500+ posts<br>- Account age 1+ year<br>- Clean moderation history<br>- Active in the community</p>
+        <p>If you're interested in the coordinator role, DM me with your application.</p>
+        <p>More details on program changes coming soon.</p>` }
+    ]
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const threadId = params.get('id');
+  const forumId = params.get('forum') || 'looksmaxing';
+
+  let threadData = STATIC_THREADS[threadId];
+  let title = 'Thread';
+
+  if (threadData) {
+    title = threadData.title;
+    document.title = title + ' - Looksmax.org';
+    document.getElementById('thread-title-display').textContent = title;
+    document.getElementById('bc-thread').textContent = title.length > 50 ? title.slice(0,50)+'...' : title;
+    const forumLink = document.getElementById('bc-forum');
+    forumLink.textContent = threadData.forumLabel;
+    forumLink.href = threadData.forumUrl;
+    renderPosts(threadId, 'posts-container', threadData.posts);
+  } else {
+    // Dynamic thread
+    const threads = getThreads(forumId);
+    const thread = threads.find(t => t.id === threadId);
+    if (thread) {
+      title = thread.title;
+      document.title = title + ' - Looksmax.org';
+      document.getElementById('thread-title-display').textContent = title;
+      document.getElementById('bc-thread').textContent = title.length > 50 ? title.slice(0,50)+'...' : title;
+    }
+    renderPosts(threadId, 'posts-container', []);
+  }
+
+  // Pagination
+  const pagHTML = '<span class="page-btn active">1</span><a href="#" class="page-btn">2</a><a href="#" class="page-btn">3</a>';
+  document.getElementById('top-pages').innerHTML = pagHTML;
+  document.getElementById('bottom-pages').innerHTML = pagHTML;
+
+  // Reply button
+  document.getElementById('post-reply-btn').addEventListener('click', () => handleReply(threadId, forumId));
+});
+
+function wrapText(before, after) {
+  const ta = document.getElementById('reply-textarea');
+  if (!ta) return;
+  const start = ta.selectionStart, end = ta.selectionEnd;
+  const sel = ta.value.substring(start, end);
+  ta.value = ta.value.substring(0,start) + before + sel + after + ta.value.substring(end);
+  ta.focus();
+  ta.selectionStart = start + before.length;
+  ta.selectionEnd = end + before.length;
+}
+</script>
+</body>
+</html>

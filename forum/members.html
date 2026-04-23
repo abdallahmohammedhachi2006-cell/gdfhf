@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Members - Looksmax.org</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="inject-header"></div>
+<div class="page-wrap">
+<main>
+  <div class="page-title-bar"><h1>Members</h1></div>
+  <div class="search-bar" style="margin-bottom:14px;border-radius:6px;padding:8px 14px;max-width:400px">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="Search members..." id="member-search" style="width:100%">
+  </div>
+  <div class="forum-section">
+    <div style="background:var(--bg-tertiary);padding:10px 16px;display:grid;grid-template-columns:1fr 100px 100px 120px;gap:12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted);border-bottom:1px solid var(--border)">
+      <div>Member</div><div style="text-align:center">Posts</div><div style="text-align:center">Joined</div><div>Last Seen</div>
+    </div>
+    <div id="members-list">
+      <div style="display:grid;grid-template-columns:1fr 100px 100px 120px;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border);transition:background 0.1s" onmouseover="this.style.background='var(--bg-hover)'" onmouseout="this.style.background=''">
+        <div style="display:flex;align-items:center;gap:10px"><div class="thread-avatar">Z</div><div><a href="profile.html?u=ZyzzReincarnate" style="color:var(--text-primary);font-weight:600;font-size:13px">ZyzzReincarnate</a><div style="font-size:11px"><span class="post-role role-admin">Admin</span></div></div></div>
+        <div style="text-align:center;font-weight:600">48,321</div><div style="text-align:center;font-size:12px;color:var(--text-muted)">2018</div><div style="font-size:12px;color:var(--text-muted)">Just now</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 100px 100px 120px;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border);transition:background 0.1s" onmouseover="this.style.background='var(--bg-hover)'" onmouseout="this.style.background=''">
+        <div style="display:flex;align-items:center;gap:10px"><div class="thread-avatar">L</div><div><a href="profile.html?u=looksiseverything" style="color:var(--text-primary);font-weight:600;font-size:13px">looksiseverything</a><div style="font-size:11px"><span class="post-role role-veteran">Veteran</span></div></div></div>
+        <div style="text-align:center;font-weight:600">41,809</div><div style="text-align:center;font-size:12px;color:var(--text-muted)">2018</div><div style="font-size:12px;color:var(--text-muted)">11m ago</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 100px 100px 120px;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border);transition:background 0.1s" onmouseover="this.style.background='var(--bg-hover)'" onmouseout="this.style.background=''">
+        <div style="display:flex;align-items:center;gap:10px"><div class="thread-avatar">J</div><div><a href="profile.html?u=jawline_god" style="color:var(--text-primary);font-weight:600;font-size:13px">jawline_god</a><div style="font-size:11px"><span class="post-role role-veteran">Veteran</span></div></div></div>
+        <div style="text-align:center;font-weight:600">37,002</div><div style="text-align:center;font-size:12px;color:var(--text-muted)">2019</div><div style="font-size:12px;color:var(--text-muted)">2h ago</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 100px 100px 120px;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:10px"><div class="thread-avatar">M</div><div><a href="profile.html?u=mewingmaster" style="color:var(--text-primary);font-weight:600;font-size:13px">mewingmaster</a><div style="font-size:11px"><span class="post-role role-veteran">Veteran</span></div></div></div>
+        <div style="text-align:center;font-weight:600">4,821</div><div style="text-align:center;font-size:12px;color:var(--text-muted)">2019</div><div style="font-size:12px;color:var(--text-muted)">5h ago</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 100px 100px 120px;gap:12px;align-items:center;padding:10px 16px">
+        <div style="display:flex;align-items:center;gap:10px"><div class="thread-avatar">B</div><div><a href="profile.html?u=BeatleJuiceFanBoy10" style="color:var(--text-primary);font-weight:600;font-size:13px">BeatleJuiceFanBoy10</a><div style="font-size:11px"><span class="post-role role-member">Member</span></div></div></div>
+        <div style="text-align:center;font-weight:600">89</div><div style="text-align:center;font-size:12px;color:var(--text-muted)">2023</div><div style="font-size:12px;color:var(--text-muted)">Just now</div>
+      </div>
+    </div>
+    <div id="dynamic-members"></div>
+  </div>
+</main>
+<aside class="sidebar">
+  <div class="sidebar-widget">
+    <div class="widget-header">Member Stats</div>
+    <div class="widget-body">
+      <div class="stat-row"><span class="stat-label">Total</span><span class="stat-value">342,891</span></div>
+      <div class="stat-row"><span class="stat-label">Online</span><span class="stat-value"><span class="online-dot"></span> 1,247</span></div>
+      <div class="stat-row"><span class="stat-label">Newest</span><span class="stat-value"><a href="profile.html">LiftingKing99</a></span></div>
+    </div>
+  </div>
+</aside>
+</div>
+<div id="inject-footer"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best of the Best - Looksmax.org</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="inject-header"></div>
+<div class="page-wrap">
+<main>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span class="sep">›</span>
+    <span class="current">Best of the Best</span>
+  </div>
+  <div class="page-title-bar">
+    <h1>⭐ Best of the Best</h1>
+    <a href="new-thread.html?forum=bestof" class="btn btn-primary" id="new-thread-btn">+ Post New Thread</a>
+  </div>
+  <p style="color:var(--text-muted);font-size:13px;margin-bottom:14px">Archive of high-quality threads and must-read looksmaxing guides.</p>
+  <div id="notice-area"></div>
+
+  <div class="forum-section">
+    <div style="background:var(--bg-tertiary);padding:8px 16px;display:grid;grid-template-columns:1fr 80px 80px 210px;gap:12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted);border-bottom:1px solid var(--border)">
+      <div>Thread</div><div style="text-align:center">Replies</div><div style="text-align:center">Views</div><div>Last Post</div>
+    </div>
+    <div id="dynamic-threads"></div>
+    <div id="empty-msg" style="padding:32px;text-align:center;color:var(--text-muted);display:none">
+      No threads yet. <a href="new-thread.html?forum=bestof">Be the first to post!</a>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px">
+    <div class="pagination">
+      <span class="page-btn active">1</span>
+      <a href="#" class="page-btn">2</a>
+      <a href="#" class="page-btn">3</a>
+      <span style="padding:0 4px;color:var(--text-muted)">…</span>
+      <a href="#" class="page-btn">›</a>
+    </div>
+    <div style="font-size:12px;color:var(--text-muted)" id="page-info"></div>
+  </div>
+</main>
+<aside class="sidebar">
+  <div class="sidebar-widget">
+    <div class="widget-header">Forum Info</div>
+    <div class="widget-body">
+      <div class="stat-row"><span class="stat-label">Forum</span><span class="stat-value">Best of the Best</span></div>
+      <div class="stat-row"><span class="stat-label">Status</span><span class="stat-value text-green">Active</span></div>
+    </div>
+  </div>
+</aside>
+</div>
+<div id="inject-footer"></div>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const forumId = 'bestof';
+  const threads = getThreads(forumId);
+  const container = document.getElementById('dynamic-threads');
+  const empty = document.getElementById('empty-msg');
+  if (!threads.length) { empty.style.display = ''; return; }
+  document.getElementById('page-info').textContent = threads.length + ' thread(s)';
+  container.innerHTML = threads.map(t => `
+    <div class="thread-row">
+      <div class="thread-info">
+        <div class="thread-avatar">${t.author.charAt(0).toUpperCase()}</div>
+        <div class="thread-details">
+          <div class="thread-badges"><span class="badge badge-new">New</span></div>
+          <div class="thread-title"><a href="thread.html?id=${t.id}&forum=${forumId}">${t.title}</a></div>
+          <div class="thread-meta">By <a href="profile.html?u=${t.author}">${t.author}</a> · ${relativeTime(t.date)}</div>
+        </div>
+      </div>
+      <div class="thread-count">1<div class="thread-count-sub">replies</div></div>
+      <div class="thread-count">${t.views || 1}<div class="thread-count-sub">views</div></div>
+      <div class="thread-last-post"><span class="last-post-title">${t.title}</span><div class="last-post-meta">${t.author} · ${relativeTime(t.date)}</div></div>
+    </div>`).join('');
+});
+</script>
+</body>
+</html>

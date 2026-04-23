@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search - Looksmax.org</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="inject-header"></div>
+<div class="page-wrap full-width" style="max-width:860px">
+<main>
+  <div class="page-title-bar"><h1>Search</h1></div>
+  <div style="display:flex;gap:10px;margin-bottom:20px">
+    <input class="form-input" type="text" id="search-input" placeholder="Search threads, posts, members..." style="flex:1;font-size:15px">
+    <button class="btn btn-primary" onclick="doSearch()">Search</button>
+  </div>
+  <div id="search-results">
+    <div style="text-align:center;color:var(--text-muted);padding:40px">Enter a search query above to find threads, posts, and members.</div>
+  </div>
+</main>
+</div>
+<div id="inject-footer"></div>
+<script src="js/app.js"></script>
+<script>
+const STATIC_SEARCH_DATA = [
+  { title: 'The definitive mewing guide 2024', url: 'thread.html?id=static_mewing&forum=looksmaxing', forum: 'Looksmaxing', author: 'mewingmaster', replies: 342 },
+  { title: 'Sclera-Maxxing: Complete Guide', url: 'thread.html?id=static_sclera&forum=bestof', forum: 'Best of the Best', author: 'looksiseverything', replies: 89 },
+  { title: 'Rate me honestly (20 M 6\'2")', url: 'thread.html?id=static_r1&forum=ratings', forum: 'Ratings', author: 'BeatleJuiceFanBoy10', replies: 24 },
+  { title: 'Results of steroids at 17', url: 'thread.html?id=static_lm1&forum=looksmaxing', forum: 'Looksmaxing', author: 'meatd', replies: 47 },
+  { title: 'Rate my jawline after mewing 3 years', url: 'thread.html?id=static_ot1&forum=offtopic', forum: 'Offtopic', author: 'tgun564636', replies: 31 },
+  { title: 'Verified Creator Program Revamp', url: 'thread.html?id=static_ann1&forum=announcements', forum: 'Announcements', author: 'ZyzzReincarnate', replies: 12 },
+];
+
+function doSearch() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const results = document.getElementById('search-results');
+  if (!q) { results.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:20px">Please enter a search term.</div>'; return; }
+  
+  // Search static + dynamic
+  const forums = ['looksmaxing','ratings','offtopic','fitness','surgery','questions','money','announcements'];
+  let dynamic = [];
+  forums.forEach(f => getThreads(f).forEach(t => dynamic.push({ title: t.title, url: 'thread.html?id='+t.id+'&forum='+f, forum: f, author: t.author, replies: 1 })));
+  
+  const all = [...STATIC_SEARCH_DATA, ...dynamic];
+  const found = all.filter(t => t.title.toLowerCase().includes(q) || t.forum.toLowerCase().includes(q) || t.author.toLowerCase().includes(q));
+  
+  if (!found.length) { results.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:40px">No results found for "' + q + '".</div>'; return; }
+  
+  results.innerHTML = `<div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">${found.length} result(s) for "${q}"</div>` +
+    '<div class="forum-section">' + found.map(t => `
+    <div class="thread-row">
+      <div class="thread-info">
+        <div class="thread-avatar">${t.author.charAt(0).toUpperCase()}</div>
+        <div class="thread-details">
+          <div class="thread-title"><a href="${t.url}">${t.title}</a></div>
+          <div class="thread-meta">${t.forum} · <a href="profile.html?u=${t.author}">${t.author}</a></div>
+        </div>
+      </div>
+      <div class="thread-count">${t.replies}<div class="thread-count-sub">replies</div></div>
+    </div>`).join('') + '</div>';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const q = params.get('q');
+  if (q) { document.getElementById('search-input').value = q; doSearch(); }
+  document.getElementById('search-input').addEventListener('keydown', e => { if(e.key==='Enter') doSearch(); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Looksmax.org</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="inject-header"></div>
+<div style="max-width:860px;margin:0 auto;padding:20px 16px">
+  <div class="page-title-bar"><h1>Contact Us</h1></div>
+  <div id="notice-area"></div>
+  <div class="forum-section" style="padding:28px 32px;max-width:580px">
+    <p style="color:var(--text-secondary);margin-bottom:20px;font-size:13px">Have a question, issue, or feedback? Fill out the form below and we'll get back to you as soon as possible.</p>
+    <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" type="text" id="contact-name" placeholder="Full name"></div>
+    <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" id="contact-email" placeholder="your@email.com"></div>
+    <div class="form-group"><label class="form-label">Subject</label>
+      <select class="form-input" id="contact-subject">
+        <option value="">Select a subject...</option>
+        <option>Report a bug</option>
+        <option>Account issue</option>
+        <option>Report a user</option>
+        <option>Business inquiry</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="form-label">Message</label><textarea class="form-input" rows="5" id="contact-msg" placeholder="Describe your issue in detail..." style="resize:vertical"></textarea></div>
+    <button class="btn btn-primary" onclick="sendContact()">Send Message</button>
+  </div>
+</div>
+<div id="inject-footer"></div>
+<script src="js/app.js"></script>
+<script>
+function sendContact() {
+  const name = document.getElementById('contact-name').value.trim();
+  const email = document.getElementById('contact-email').value.trim();
+  const msg = document.getElementById('contact-msg').value.trim();
+  if (!name || !email || !msg) { showNotice('Please fill in all required fields.', 'warning'); return; }
+  showNotice('Message sent successfully! We will respond within 48 hours.', 'success');
+  ['contact-name','contact-email','contact-msg'].forEach(id => document.getElementById(id).value = '');
+}
+</script>
+</body>
+</html>

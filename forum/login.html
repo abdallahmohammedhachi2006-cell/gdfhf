@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Looksmax.org</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="inject-header"></div>
+<div style="max-width:1280px;margin:0 auto;padding:20px 16px">
+  <div id="notice-area"></div>
+  <div class="form-card">
+    <div class="form-card-header">
+      <div class="logo" style="justify-content:center;margin-bottom:10px">
+        <div class="logo-icon">LM</div>
+        <span class="logo-text">Looksmax<span>.org</span></span>
+      </div>
+      <h2>Log In</h2>
+      <p style="font-size:13px;color:var(--text-muted)">Welcome back to the community</p>
+    </div>
+    <div class="form-card-body">
+      <div class="form-group">
+        <label class="form-label" for="username">Username or Email</label>
+        <input class="form-input" type="text" id="username" placeholder="Enter your username" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-input" type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+      </div>
+      <div class="form-group" style="display:flex;justify-content:space-between;align-items:center">
+        <label class="form-checkbox">
+          <input type="checkbox"> Remember me
+        </label>
+        <a href="#" style="font-size:13px">Forgot password?</a>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:10px" onclick="handleLogin(event)">Log In</button>
+      <div class="form-footer">
+        Don't have an account? <a href="register.html">Register here</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="inject-footer"></div>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (getUser()) window.location.href = 'index.html';
+  document.getElementById('password').addEventListener('keydown', e => { if(e.key==='Enter') handleLogin(e); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile - Looksmax.org</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="inject-header"></div>
+<div style="max-width:960px;margin:0 auto;padding:20px 16px">
+
+  <div id="notice-area"></div>
+
+  <!-- Profile Card -->
+  <div style="margin-bottom:16px">
+    <div class="profile-banner" id="profile-banner">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(74,158,218,0.15),rgba(100,50,200,0.15));border-radius:6px 6px 0 0"></div>
+    </div>
+    <div class="profile-info" id="profile-info">
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar" id="profile-avatar">U</div>
+      </div>
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <div>
+          <div class="profile-name" id="profile-name">Username</div>
+          <div class="profile-meta" id="profile-meta"></div>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap" id="profile-badges"></div>
+        </div>
+        <div style="display:flex;gap:8px" id="profile-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats row -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px" id="profile-stats">
+    <div class="sidebar-widget" style="text-align:center">
+      <div class="widget-body">
+        <div style="font-size:22px;font-weight:700;color:var(--text-primary)" id="stat-posts">0</div>
+        <div style="font-size:12px;color:var(--text-muted)">Posts</div>
+      </div>
+    </div>
+    <div class="sidebar-widget" style="text-align:center">
+      <div class="widget-body">
+        <div style="font-size:22px;font-weight:700;color:var(--text-primary)" id="stat-threads">0</div>
+        <div style="font-size:12px;color:var(--text-muted)">Threads</div>
+      </div>
+    </div>
+    <div class="sidebar-widget" style="text-align:center">
+      <div class="widget-body">
+        <div style="font-size:22px;font-weight:700;color:var(--accent)" id="stat-reactions">0</div>
+        <div style="font-size:12px;color:var(--text-muted)">Reactions</div>
+      </div>
+    </div>
+    <div class="sidebar-widget" style="text-align:center">
+      <div class="widget-body">
+        <div style="font-size:22px;font-weight:700;color:var(--gold)" id="stat-joined">-</div>
+        <div style="font-size:12px;color:var(--text-muted)">Joined</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tab-nav">
+    <button class="tab-btn active" data-group="profile" data-target="tab-recent" onclick="switchTab(this)">Recent Posts</button>
+    <button class="tab-btn" data-group="profile" data-target="tab-threads" onclick="switchTab(this)">Threads</button>
+    <button class="tab-btn" data-group="profile" data-target="tab-about" onclick="switchTab(this)">About</button>
+  </div>
+
+  <div id="tab-recent">
+    <div class="forum-section">
+      <div id="recent-posts-list" style="padding:20px;text-align:center;color:var(--text-muted)">No recent posts.</div>
+    </div>
+  </div>
+  <div id="tab-threads" style="display:none">
+    <div class="forum-section">
+      <div id="threads-list" style="padding:20px;text-align:center;color:var(--text-muted)">No threads yet.</div>
+    </div>
+  </div>
+  <div id="tab-about" style="display:none">
+    <div class="forum-section" style="padding:20px">
+      <p style="color:var(--text-muted)">This user has not filled out their profile yet.</p>
+    </div>
+  </div>
+</div>
+<div id="inject-footer"></div>
+<script src="js/app.js"></script>
+<script>
+function switchTab(btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['tab-recent','tab-threads','tab-about'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = (id === btn.dataset.target) ? '' : 'none';
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const uname = params.get('u');
+  const currentUser = getUser();
+  const user = (uname && (!currentUser || uname !== currentUser.username))
+    ? { username: uname, joined: '2021-01-01', posts: Math.floor(Math.random()*5000)+10, role: 'member' }
+    : currentUser;
+
+  if (!user) { document.getElementById('profile-name').textContent = 'Guest'; return; }
+
+  document.title = user.username + ' - Looksmax.org';
+  document.getElementById('profile-name').textContent = user.username;
+  document.getElementById('profile-avatar').textContent = user.username.charAt(0).toUpperCase();
+  document.getElementById('profile-meta').textContent = 'Member · Joined ' + new Date(user.joined).toLocaleDateString('en-US', {year:'numeric',month:'long'});
+  document.getElementById('stat-posts').textContent = (user.posts || 0).toLocaleString();
+  document.getElementById('stat-threads').textContent = Math.floor((user.posts||0)/5);
+  document.getElementById('stat-reactions').textContent = Math.floor((user.posts||0)*3.2);
+  document.getElementById('stat-joined').textContent = new Date(user.joined).getFullYear();
+
+  const actions = document.getElementById('profile-actions');
+  if (!uname || (currentUser && uname === currentUser.username)) {
+    actions.innerHTML = `<a href="settings.html" class="btn btn-ghost btn-sm">Edit Profile</a>`;
+  } else {
+    actions.innerHTML = `<button class="btn btn-primary btn-sm">Follow</button><button class="btn btn-ghost btn-sm">Message</button>`;
+  }
+});
+</script>
+</body>
+</html>

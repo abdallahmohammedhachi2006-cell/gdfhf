@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's New - Looksmax.org</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="inject-header"></div>
+<div class="page-wrap">
+<main>
+  <div class="page-title-bar"><h1>What's New</h1></div>
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab(this,'tab-posts')">New Posts</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-threads')">New Threads</button>
+  </div>
+  <div id="tab-posts">
+    <div class="forum-section">
+      <div style="background:var(--bg-tertiary);padding:8px 16px;display:grid;grid-template-columns:1fr 80px 210px;gap:12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted);border-bottom:1px solid var(--border)">
+        <div>Thread</div><div style="text-align:center">Replies</div><div>Last Post</div>
+      </div>
+      <div class="thread-row"><div class="thread-info"><div class="thread-avatar">M</div><div class="thread-details"><div class="thread-badges"><span class="badge badge-hot">🔥 Hot</span></div><div class="thread-title"><a href="thread.html?id=static_mewing&forum=looksmaxing">The definitive mewing guide 2024</a></div><div class="thread-meta">Looksmaxing · <a href="profile.html">mewingmaster</a></div></div></div><div class="thread-count">342</div><div class="thread-last-post"><span class="last-post-title">Re: Mewing guide</span><div class="last-post-meta">jawline_god · 2h ago</div></div></div>
+      <div class="thread-row"><div class="thread-info"><div class="thread-avatar">L</div><div class="thread-details"><div class="thread-title"><a href="thread.html?id=static_sclera&forum=bestof">Sclera-Maxxing Complete Guide</a></div><div class="thread-meta">Best of the Best · <a href="profile.html">looksiseverything</a></div></div></div><div class="thread-count">89</div><div class="thread-last-post"><span class="last-post-title">Re: Sclera guide</span><div class="last-post-meta">eyewhitecel · 11m ago</div></div></div>
+      <div class="thread-row"><div class="thread-info"><div class="thread-avatar">B</div><div class="thread-details"><div class="thread-title"><a href="thread.html?id=static_r1&forum=ratings">Rate me honestly (20 M 6'2")</a></div><div class="thread-meta">Ratings · <a href="profile.html">BeatleJuiceFanBoy10</a></div></div></div><div class="thread-count">24</div><div class="thread-last-post"><span class="last-post-title">Re: Rate me</span><div class="last-post-meta">ZyzzReincarnate · just now</div></div></div>
+      <div class="thread-row"><div class="thread-info"><div class="thread-avatar">M</div><div class="thread-details"><div class="thread-title"><a href="thread.html?id=static_lm1&forum=looksmaxing">Results of steroids at 17</a></div><div class="thread-meta">Looksmaxing · <a href="profile.html">meatd</a></div></div></div><div class="thread-count">47</div><div class="thread-last-post"><span class="last-post-title">Re: Steroids at 17</span><div class="last-post-meta">nattyking · 3m ago</div></div></div>
+      <div class="thread-row"><div class="thread-info"><div class="thread-avatar">T</div><div class="thread-details"><div class="thread-title"><a href="thread.html?id=static_ot1&forum=offtopic">Rate my jawline after mewing 3 years</a></div><div class="thread-meta">Offtopic · <a href="profile.html">tgun564636</a></div></div></div><div class="thread-count">31</div><div class="thread-last-post"><span class="last-post-title">Re: jawline</span><div class="last-post-meta">mewcurious · just now</div></div></div>
+      <div id="dynamic-new-posts"></div>
+    </div>
+  </div>
+  <div id="tab-threads" style="display:none">
+    <div class="forum-section" style="padding:20px;text-align:center;color:var(--text-muted)">
+      <div id="dynamic-new-threads">No new threads yet.</div>
+    </div>
+  </div>
+</main>
+<aside class="sidebar">
+  <div class="sidebar-widget">
+    <div class="widget-header">Quick Stats</div>
+    <div class="widget-body">
+      <div class="stat-row"><span class="stat-label">New today</span><span class="stat-value text-accent">8,412</span></div>
+      <div class="stat-row"><span class="stat-label">New this week</span><span class="stat-value">52,841</span></div>
+      <div class="stat-row"><span class="stat-label">Online now</span><span class="stat-value"><span class="online-dot"></span> 1,247</span></div>
+    </div>
+  </div>
+</aside>
+</div>
+<div id="inject-footer"></div>
+<script src="js/app.js"></script>
+<script>
+function switchTab(btn, target) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['tab-posts','tab-threads'].forEach(id => document.getElementById(id).style.display = id===target?'':'none');
+}
+document.addEventListener('DOMContentLoaded', () => {
+  // aggregate all dynamic threads
+  const forums = ['looksmaxing','ratings','offtopic','fitness','surgery','questions','money'];
+  let allThreads = [];
+  forums.forEach(f => allThreads.push(...getThreads(f).map(t => ({...t, forumId: f}))));
+  allThreads.sort((a,b) => new Date(b.date)-new Date(a.date));
+  
+  const postsEl = document.getElementById('dynamic-new-posts');
+  const threadsEl = document.getElementById('dynamic-new-threads');
+  
+  if (allThreads.length) {
+    postsEl.innerHTML = allThreads.map(t => `
+      <div class="thread-row">
+        <div class="thread-info">
+          <div class="thread-avatar">${t.author.charAt(0).toUpperCase()}</div>
+          <div class="thread-details">
+            <div class="thread-badges"><span class="badge badge-new">New</span></div>
+            <div class="thread-title"><a href="thread.html?id=${t.id}&forum=${t.forumId}">${t.title}</a></div>
+            <div class="thread-meta">${t.forumId} · <a href="profile.html?u=${t.author}">${t.author}</a></div>
+          </div>
+        </div>
+        <div class="thread-count">1</div>
+        <div class="thread-last-post"><span class="last-post-title">${t.title}</span><div class="last-post-meta">${t.author} · ${relativeTime(t.date)}</div></div>
+      </div>`).join('');
+    threadsEl.innerHTML = allThreads.map(t => `<div class="thread-row"><div class="thread-info"><div class="thread-avatar">${t.author.charAt(0).toUpperCase()}</div><div class="thread-details"><div class="thread-title"><a href="thread.html?id=${t.id}&forum=${t.forumId}">${t.title}</a></div><div class="thread-meta">${relativeTime(t.date)}</div></div></div></div>`).join('');
+  }
+});
+</script>
+</body>
+</html>
